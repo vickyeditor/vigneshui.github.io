@@ -1,579 +1,161 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>UX/UI & Motion Designer Portfolio</title>
-    <!-- Embedded Styles -->
+    <title>Modern Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
-        
         body {
             font-family: 'Inter', sans-serif;
-            background-color: #f7fafc;
-            color: #4a5568;
-            margin: 0;
-            padding: 0;
+            background-color: #0c0a09; /* Stone 950 */
+            color: #d1d5db; /* Gray 300 */
         }
-        
         .container {
-            max-width: 1280px;
+            max-width: 1200px;
             margin-left: auto;
             margin-right: auto;
-            padding: 2rem 1rem;
         }
-
-        /* Navigation Bar */
-        .header {
-            background-color: #ffffff;
-            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
-            position: sticky;
-            top: 0;
-            z-index: 50;
+        /* Custom styles for gradients and effects */
+        .card-bg {
+            background-image: linear-gradient(135deg, #27272a, #18181b);
         }
-        
-        .nav-content {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding-top: 1rem;
-            padding-bottom: 1rem;
-        }
-        
-        .logo {
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: #1a202c;
-            padding: 0.5rem;
-            border-radius: 0.375rem;
-        }
-        
-        .nav-links {
-            display: flex;
-            gap: 1rem;
-        }
-        
-        .nav-link {
-            color: #4a5568;
-            padding: 0.5rem;
-            border-radius: 0.375rem;
-            transition: color 0.2s;
-        }
-        
-        .nav-link:hover {
-            color: #1a202c;
-        }
-
-        /* Hero Section */
-        .hero-section {
-            background-color: #ffffff;
-            border-radius: 0.75rem;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-            padding: 2rem;
-            margin-bottom: 3rem;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            text-align: center;
-            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
-        }
-
-        .hero-section:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
-        }
-        
-        .hero-content {
-            width: 100%;
-        }
-        
-        .hero-heading {
-            font-size: 2.25rem;
-            font-weight: 800;
-            color: #1a202c;
-            margin-bottom: 1rem;
-        }
-        
-        .highlight {
-            color: #4f46e5;
-        }
-        
-        .hero-text {
-            font-size: 1.125rem;
-            color: #4a5568;
-            margin-bottom: 1.5rem;
-        }
-        
-        .hero-cta {
-            background-color: #4f46e5;
-            color: #ffffff;
-            font-weight: 700;
-            padding: 0.75rem 1.5rem;
-            border-radius: 9999px;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-            transition: background-color 0.3s ease-in-out, transform 0.2s ease-in-out;
-        }
-        
-        .hero-cta:hover {
-            background-color: #4338ca;
-            transform: translateY(-2px);
-        }
-        
-        .hero-image-container {
-            margin-top: 2rem;
-            width: 100%;
-        }
-        
-        .hero-image {
-            border-radius: 0.75rem;
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
-            width: 100%;
-            transition: transform 0.3s ease-in-out;
-        }
-
-        .hero-image:hover {
-            transform: scale(1.02);
-        }
-
-        @media (min-width: 768px) {
-            .hero-section {
-                flex-direction: row;
-                text-align: left;
-                padding: 3rem;
-            }
-            .hero-content {
-                width: 50%;
-            }
-            .hero-image-container {
-                margin-top: 0;
-                margin-left: 3rem;
-                width: 50%;
-            }
-            .hero-heading {
-                font-size: 3rem;
-            }
-        }
-        
-        /* Skills and Projects Grid */
-        .grid-container {
-            display: grid;
-            grid-template-columns: repeat(1, minmax(0, 1fr));
-            gap: 2rem;
-            margin-bottom: 3rem;
-        }
-
-        @media (min-width: 768px) {
-            .grid-container {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-            }
-        }
-
-        @media (min-width: 1024px) {
-            .grid-container {
-                grid-template-columns: repeat(3, minmax(0, 1fr));
-            }
-        }
-        
-        .card {
-            background-color: #ffffff;
-            border-radius: 0.75rem;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-            padding: 1.5rem;
-            text-align: center;
-            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
-        }
-
-        .card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
-        }
-        
-        .card-image {
-            width: 100%;
-            height: 12rem;
-            object-fit: cover;
-            border-radius: 0.5rem;
-            margin-bottom: 1rem;
-            transition: transform 0.3s ease-in-out;
-        }
-
-        .card-image:hover {
-            transform: scale(1.05);
-        }
-        
-        .card-title {
-            font-weight: 600;
-            font-size: 1.25rem;
-            margin-bottom: 0.5rem;
-        }
-        
-        .card-text {
-            color: #4a5568;
-            font-size: 0.875rem;
-        }
-        
-        .card-cta {
-            color: #4f46e5;
-            font-weight: 700;
-            text-decoration: none;
-        }
-        
-        .card-cta:hover {
-            text-decoration: underline;
-        }
-
-        /* Courses Section */
-        .courses-section {
-            background-color: #ffffff;
-            border-radius: 0.75rem;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-            padding: 2rem;
-            margin-bottom: 3rem;
-            text-align: center;
-            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
-        }
-
-        .courses-section:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
-        }
-
-        /* Contact Section */
-        .contact-form {
-            background-color: #ffffff;
-            border-radius: 0.75rem;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1-px rgba(0, 0, 0, 0.06);
-            padding: 2rem;
-            max-width: 48rem;
-            margin: auto;
-            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
-        }
-
-        .contact-form:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
-        }
-        
-        .form-group {
-            margin-bottom: 1.5rem;
-        }
-        
-        .form-label {
-            display: block;
-            font-size: 0.875rem;
-            font-weight: 500;
-            color: #4a5568;
-        }
-        
-        .form-input, .form-textarea {
-            display: block;
-            width: 100%;
-            margin-top: 0.25rem;
-            border-radius: 0.375rem;
-            border: 1px solid #e2e8f0;
-            box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-            padding: 0.5rem;
-        }
-        
-        .form-button {
-            background-color: #4f46e5;
-            color: #ffffff;
-            font-weight: 700;
-            padding: 0.75rem 1.5rem;
-            border-radius: 9999px;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-            transition: background-color 0.3s ease-in-out, transform 0.2s ease-in-out;
-        }
-        
-        .form-button:hover {
-            background-color: #4338ca;
-            transform: translateY(-2px);
-        }
-        
-        .social-icons {
-            display: flex;
-            gap: 1.5rem;
-        }
-        
-        .social-icon {
-            color: #4f46e5;
-            transition: transform 0.2s;
-        }
-        
-        .social-icon:hover {
-            transform: scale(1.1);
-        }
-
-        /* Footer */
-        .footer {
-            background-color: #1a202c;
-            color: #ffffff;
-            text-align: center;
-            padding-top: 1.5rem;
-            padding-bottom: 1.5rem;
-            margin-top: 3rem;
-        }
-
-        /* --- Animations --- */
-        @keyframes fadeInSlideUp {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .animate-on-load {
-            opacity: 0;
-            animation: fadeInSlideUp 1s ease-out forwards;
-        }
-        
-        /* Staggered animation delays */
-        .hero-section { animation-delay: 0.2s; }
-        .grid-container .card:nth-child(1) { animation-delay: 0.4s; }
-        .grid-container .card:nth-child(2) { animation-delay: 0.6s; }
-        .grid-container .card:nth-child(3) { animation-delay: 0.8s; }
-        .courses-section { animation-delay: 1s; }
-
-        /* The main project sections will also have a staggered animation */
-        #projects .mb-12:nth-child(1) { animation-delay: 1.2s; }
-        #projects .mb-12:nth-child(2) { animation-delay: 1.4s; }
-        #projects .mb-12:nth-child(3) { animation-delay: 1.6s; }
-
-        #contact .contact-form { animation-delay: 1.8s; }
     </style>
-    <!-- Font Awesome (local embedding) -->
-    <script src="https://kit.fontawesome.com/a1d95d105c.js" crossorigin="anonymous"></script>
 </head>
-<body class="bg-gray-50 text-gray-800">
+<body class="antialiased">
 
-    <!-- Navigation Bar -->
-    <header class="header">
-        <nav class="container nav-content">
-            <a href="#home" class="logo">
-                Vigneshwaran
-            </a>
-            <div class="nav-links">
-                <a href="#home" class="nav-link">Home</a>
-                <a href="#projects" class="nav-link">Projects</a>
-                <a href="#contact" class="nav-link">Contact</a>
+    <!-- Header & Navigation -->
+    <header class="py-6 px-4 sm:px-6 lg:px-8 sticky top-0 bg-stone-950/80 backdrop-blur-sm z-50">
+        <nav class="container flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold text-gray-100">MyName</a>
+            <div class="space-x-4 hidden md:flex">
+                <a href="#about" class="text-gray-400 hover:text-gray-100 transition-colors duration-300">About</a>
+                <a href="#projects" class="text-gray-400 hover:text-gray-100 transition-colors duration-300">Projects</a>
+                <a href="#contact" class="text-gray-400 hover:text-gray-100 transition-colors duration-300">Contact</a>
             </div>
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" class="md:hidden text-gray-400 hover:text-gray-100 focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
         </nav>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="md:hidden mt-4 hidden">
+            <div class="flex flex-col space-y-2 text-center">
+                <a href="#about" class="text-gray-400 hover:text-gray-100 transition-colors duration-300 p-2">About</a>
+                <a href="#projects" class="text-gray-400 hover:text-gray-100 transition-colors duration-300 p-2">Projects</a>
+                <a href="#contact" class="text-gray-400 hover:text-gray-100 transition-colors duration-300 p-2">Contact</a>
+            </div>
+        </div>
     </header>
 
-    <main class="container">
-        <!-- Home Page Section -->
-        <section id="home">
-            <!-- Hero Section -->
-            <div class="hero-section animate-on-load">
-                <div class="hero-content">
-                    <h1 class="hero-heading">I'm a <span class="highlight">UX/UI Designer,</span><br> Motion Graphics Artist & Video Editor.</h1>
-                    <p class="hero-text">Bringing digital experiences to life through thoughtful design, engaging animations, and compelling storytelling.</p>
-                    <a href="#projects" class="hero-cta">View My Work</a>
-                </div>
-                <div class="hero-image-container">
-                    <img src="https://placehold.co/600x400/1e293b/e2e8f0?text=Your+Work+Mockup" alt="Design portfolio mockup" class="hero-image">
-                </div>
-            </div>
+    <main class="py-12 px-4 sm:px-6 lg:px-8">
 
-            <!-- About My Skills Section -->
-            <div class="grid-container">
-                <div class="card animate-on-load">
-                    <i class="fas fa-desktop text-5xl text-indigo-600 mb-4"></i>
-                    <h3 class="card-title">UX/UI Design</h3>
-                    <p class="card-text">Crafting intuitive and engaging user interfaces and experiences for web and mobile applications.</p>
-                </div>
-                <div class="card animate-on-load">
-                    <i class="fas fa-play-circle text-5xl text-indigo-600 mb-4"></i>
-                    <h3 class="card-title">Motion Graphics</h3>
-                    <p class="card-text">Creating dynamic animations and visual effects that bring concepts and designs to life.</p>
-                </div>
-                <div class="card animate-on-load">
-                    <i class="fas fa-film text-5xl text-indigo-600 mb-4"></i>
-                    <h3 class="card-title">Video Editing</h3>
-                    <p class="card-text">Shaping raw footage into polished, professional videos that tell a compelling story.</p>
-                </div>
-            </div>
+        <!-- Hero Section -->
+        <section class="container text-center py-20 md:py-32">
+            <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold text-gray-50 mb-4">
+                Creative Problem Solver
+            </h1>
+            <p class="text-lg sm:text-xl text-gray-400 max-w-2xl mx-auto mb-8">
+                I design and build beautiful, functional, and user-friendly digital experiences.
+            </p>
+            <a href="#contact" class="inline-block bg-gray-50 text-stone-950 font-bold py-3 px-8 rounded-full shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300">
+                Get In Touch
+            </a>
+        </section>
 
-            <!-- Completed Courses Section -->
-            <div class="courses-section animate-on-load">
-                <h2 class="text-3xl font-bold text-center mb-6">Completed Courses</h2>
-                <ul class="list-disc list-inside space-y-2 text-gray-700 text-center">
-                    <li><span class="font-semibold text-gray-900">Advanced UX Research & Strategy</span> - Course Name 1</li>
-                    <li><span class="font-semibold text-gray-900">After Effects for Motion Designers</span> - Course Name 2</li>
-                    <li><span class="font-semibold text-gray-900">Professional Video Production & Editing</span> - Course Name 3</li>
-                </ul>
-            </div>
-
-            <!-- Project Previews Section -->
-            <div class="grid-container">
-                <div class="card animate-on-load">
-                    <img src="https://placehold.co/600x400/f3f4f6/525252?text=UI/UX+Project" alt="UI/UX Project" class="card-image">
-                    <div class="p-6">
-                        <h3 class="card-title">UX/UI Projects</h3>
-                        <p class="card-text mb-4">Browse my work on user experience and interface design.</p>
-                        <a href="#projects" class="card-cta">View All &rarr;</a>
-                    </div>
+        <!-- About Section -->
+        <section id="about" class="container py-20">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="text-center md:text-left">
+                    <h2 class="text-3xl sm:text-4xl font-bold text-gray-50 mb-4">
+                        A Little About Me
+                    </h2>
+                    <p class="text-gray-400 leading-relaxed mb-4">
+                        I am a passionate web developer with a knack for turning complex ideas into elegant solutions. My work is focused on creating clean, efficient, and accessible websites that provide a great user experience. I am always learning new technologies and exploring new ways to push the boundaries of what's possible on the web.
+                    </p>
                 </div>
-                <div class="card animate-on-load">
-                    <img src="https://placehold.co/600x400/f3f4f6/525252?text=Motion+Graphics" alt="Motion Graphics Project" class="card-image">
-                    <div class="p-6">
-                        <h3 class="card-title">Motion Graphics Design</h3>
-                        <p class="card-text mb-4">See my animations, kinetic typography, and visual effects.</p>
-                        <a href="#projects" class="card-cta">View All &rarr;</a>
-                    </div>
-                </div>
-                <div class="card animate-on-load">
-                    <img src="https://placehold.co/600x400/f3f4f6/525252?text=Video+Editing" alt="Video Editing Project" class="card-image">
-                    <div class="p-6">
-                        <h3 class="card-title">Video Editing</h3>
-                        <p class="card-text mb-4">Check out my portfolio of edited videos, from shorts to documentaries.</p>
-                        <a href="#projects" class="card-cta">View All &rarr;</a>
-                    </div>
+                <div class="flex justify-center md:justify-end">
+                    <img src="https://placehold.co/400x400/1e293b/d1d5db?text=Profile" alt="Profile picture placeholder" class="rounded-full shadow-lg w-64 h-64 md:w-80 md:h-80">
                 </div>
             </div>
         </section>
 
-        <!-- Projects Page Section -->
-        <section id="projects">
-            <h2 class="text-4xl font-bold text-center mb-10">My Projects</h2>
-            
-            <!-- UX/UI Projects Section -->
-            <div class="mb-12 animate-on-load">
-                <h3 class="text-2xl font-bold text-center mb-6">UX/UI Design</h3>
-                <div class="grid-container">
-                    <div class="card">
-                        <img src="https://placehold.co/600x400/f3f4f6/525252?text=Project+1" alt="UX/UI Project 1" class="card-image">
-                        <h4 class="font-semibold text-lg">Mobile App Redesign</h4>
-                        <p class="card-text">A case study on improving a banking app's user flow.</p>
-                    </div>
-                    <div class="card">
-                        <img src="https://placehold.co/600x400/f3f4f6/525252?text=Project+2" alt="UX/UI Project 2" class="card-image">
-                        <h4 class="font-semibold text-lg">E-commerce Website</h4>
-                        <p class="card-text">Designing a user-friendly online store for a local brand.</p>
-                    </div>
-                    <div class="card">
-                        <img src="https://placehold.co/600x400/f3f4f6/525252?text=Project+3" alt="UX/UI Project 3" class="card-image">
-                        <h4 class="font-semibold text-lg">SaaS Dashboard</h4>
-                        <p class="card-text">Creating an intuitive dashboard for data visualization.</p>
-                    </div>
+        <!-- Projects Section -->
+        <section id="projects" class="container py-20">
+            <h2 class="text-3xl sm:text-4xl font-bold text-gray-50 mb-12 text-center">
+                My Projects
+            </h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Project Card 1 -->
+                <div class="bg-zinc-800 p-6 rounded-lg shadow-xl card-bg">
+                    <img src="https://placehold.co/600x400/27272a/d1d5db?text=Project+1" alt="Project 1 thumbnail" class="w-full h-48 object-cover rounded mb-4">
+                    <h3 class="text-xl font-semibold text-gray-50 mb-2">Project 1</h3>
+                    <p class="text-sm text-gray-400">A web application built to streamline team collaboration and project management.</p>
                 </div>
-            </div>
-
-            <!-- Motion Graphics Section -->
-            <div class="mb-12 animate-on-load">
-                <h3 class="text-2xl font-bold text-center mb-6">Motion Graphics Design</h3>
-                <div class="grid-container">
-                    <div class="card">
-                        <img src="https://placehold.co/600x400/f3f4f6/525252?text=Animation+1" alt="Motion Graphics Project 1" class="card-image">
-                        <h4 class="font-semibold text-lg">Explainer Video</h4>
-                        <p class="card-text">A short animated video explaining a new service.</p>
-                    </div>
-                    <div class="card">
-                        <img src="https://placehold.co/600x400/f3f4f6/525252?text=Animation+2" alt="Motion Graphics Project 2" class="card-image">
-                        <h4 class="font-semibold text-lg">Logo Animation</h4>
-                        <p class="card-text">Bringing a brand's logo to life with dynamic motion.</p>
-                    </div>
-                    <div class="card">
-                        <img src="https://placehold.co/600x400/f3f4f6/525252?text=Animation+3" alt="Motion Graphics Project 3" class="card-image">
-                        <h4 class="font-semibold text-lg">Product Showcase</h4>
-                        <p class="card-text">A stylish animation showcasing a new product's features.</p>
-                    </div>
+                <!-- Project Card 2 -->
+                <div class="bg-zinc-800 p-6 rounded-lg shadow-xl card-bg">
+                    <img src="https://placehold.co/600x400/27272a/d1d5db?text=Project+2" alt="Project 2 thumbnail" class="w-full h-48 object-cover rounded mb-4">
+                    <h3 class="text-xl font-semibold text-gray-50 mb-2">Project 2</h3>
+                    <p class="text-sm text-gray-400">An e-commerce platform with a focus on a seamless and intuitive user experience.</p>
                 </div>
-            </div>
-
-            <!-- Video Editing Section -->
-            <div class="mb-12 animate-on-load">
-                <h3 class="text-2xl font-bold text-center mb-6">Video Editing</h3>
-                <div class="grid-container">
-                    <div class="card">
-                        <img src="https://placehold.co/600x400/f3f4f6/525252?text=Video+1" alt="Video Editing Project 1" class="card-image">
-                        <h4 class="font-semibold text-lg">Corporate Promo</h4>
-                        <p class="card-text">Editing a promotional video for a corporate client.</p>
-                    </div>
-                    <div class="card">
-                        <img src="https://placehold.co/600x400/f3f4f6/525252?text=Video+2" alt="Video Editing Project 2" class="card-image">
-                        <h4 class="font-semibold text-lg">Documentary Short</h4>
-                        <p class="card-text">Post-production for a short documentary film.</p>
-                    </div>
-                    <div class="card">
-                        <img src="https://placehold.co/600x400/f3f4f6/525252?text=Video+3" alt="Video Editing Project 3" class="card-image">
-                        <h4 class="font-semibold text-lg">Social Media Ad</h4>
-                        <p class="card-text">Creating a fast-paced and engaging social media ad.</p>
-                    </div>
+                <!-- Project Card 3 -->
+                <div class="bg-zinc-800 p-6 rounded-lg shadow-xl card-bg">
+                    <img src="https://placehold.co/600x400/27272a/d1d5db?text=Project+3" alt="Project 3 thumbnail" class="w-full h-48 object-cover rounded mb-4">
+                    <h3 class="text-xl font-semibold text-gray-50 mb-2">Project 3</h3>
+                    <p class="text-sm text-gray-400">A personal blog where I share my thoughts on technology, design, and life.</p>
                 </div>
             </div>
         </section>
 
-        <!-- Contact Page Section -->
-        <section id="contact">
-            <h2 class="text-4xl font-bold text-center mb-10">Get In Touch</h2>
-            <div class="contact-form animate-on-load">
-                <p class="text-center text-gray-600 mb-8">Have a project in mind or just want to say hi? I'd love to hear from you!</p>
-                
-                <!-- Contact Form -->
-                <form id="contact-form" class="space-y-6">
-                    <div class="form-group">
-                        <label for="name" class="form-label">Name</label>
-                        <input type="text" id="name" name="name" required class="form-input">
-                    </div>
-                    <div class="form-group">
-                        <label for="email" class="form-label">Email</label>
-                        <input type="email" id="email" name="email" required class="form-input">
-                    </div>
-                    <div class="form-group">
-                        <label for="message" class="form-label">Message</label>
-                        <textarea id="message" name="message" rows="4" required class="form-textarea"></textarea>
-                    </div>
-                    <div style="display: flex; justify-content: center;">
-                        <button type="submit" class="form-button">Send Message</button>
-                    </div>
-                    <div id="form-message" class="text-center mt-4 hidden"></div>
-                </form>
-
-                <hr style="margin-top: 2.5rem; margin-bottom: 2.5rem; border: 1px solid #e2e8f0;">
-
-                <!-- Social Media & Contact Info -->
-                <div style="display: flex; flex-direction: column; align-items: center; gap: 1rem;">
-                    <p class="text-center text-gray-600">Connect with me on social media or send me an email directly.</p>
-                    <div class="social-icons">
-                        <a href="https://linkedin.com/in/yourprofile" target="_blank" class="social-icon">
-                            <i class="fab fa-linkedin" style="font-size: 2.25rem;"></i>
-                        </a>
-                        <a href="https://behance.net/yourprofile" target="_blank" class="social-icon">
-                            <i class="fab fa-behance-square" style="font-size: 2.25rem;"></i>
-                        </a>
-                        <a href="https://dribbble.com/yourprofile" target="_blank" class="social-icon">
-                            <i class="fab fa-dribbble-square" style="font-size: 2.25rem;"></i>
-                        </a>
-                        <a href="https://instagram.com/yourprofile" target="_blank" class="social-icon">
-                            <i class="fab fa-instagram-square" style="font-size: 2.25rem;"></i>
-                        </a>
-                    </div>
-                    <a href="mailto:your.email@example.com" class="mt-4 text-indigo-600 hover:underline font-medium text-lg">
-                        your.email@example.com
-                    </a>
+        <!-- Contact Section -->
+        <section id="contact" class="container py-20">
+            <h2 class="text-3xl sm:text-4xl font-bold text-gray-50 mb-12 text-center">
+                Let's Work Together
+            </h2>
+            <form class="max-w-xl mx-auto space-y-6">
+                <div>
+                    <label for="name" class="block text-gray-400 mb-2">Name</label>
+                    <input type="text" id="name" name="name" class="w-full p-3 rounded-lg bg-zinc-800 text-gray-50 border border-gray-700 focus:outline-none focus:ring-2 focus:ring-gray-50">
                 </div>
-            </div>
+                <div>
+                    <label for="email" class="block text-gray-400 mb-2">Email</label>
+                    <input type="email" id="email" name="email" class="w-full p-3 rounded-lg bg-zinc-800 text-gray-50 border border-gray-700 focus:outline-none focus:ring-2 focus:ring-gray-50">
+                </div>
+                <div>
+                    <label for="message" class="block text-gray-400 mb-2">Message</label>
+                    <textarea id="message" name="message" rows="5" class="w-full p-3 rounded-lg bg-zinc-800 text-gray-50 border border-gray-700 focus:outline-none focus:ring-2 focus:ring-gray-50"></textarea>
+                </div>
+                <div class="text-center">
+                    <button type="submit" class="bg-gray-50 text-stone-950 font-bold py-3 px-8 rounded-full shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300">
+                        Send Message
+                    </button>
+                </div>
+            </form>
         </section>
 
     </main>
 
     <!-- Footer -->
-    <footer class="footer">
-        <p class="text-sm">&copy; 2024 Your Name. All Rights Reserved.</p>
+    <footer class="py-8 text-center text-sm text-gray-500">
+        <p>&copy; 2024 MyName. All Rights Reserved.</p>
     </footer>
+
     <script>
-        document.getElementById('contact-form').addEventListener('submit', (event) => {
-            event.preventDefault();
-            const formMessage = document.getElementById('form-message');
-            formMessage.textContent = 'Thank you for your message! I will get back to you shortly.';
-            formMessage.classList.remove('hidden');
-            formMessage.classList.add('text-green-600');
-            event.target.reset();
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Hide mobile menu when a link is clicked
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
         });
     </script>
 </body>
