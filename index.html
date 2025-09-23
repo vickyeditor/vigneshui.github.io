@@ -1,135 +1,363 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Modern Portfolio</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <title>Creative Portfolio</title>
     <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
         body {
             font-family: 'Inter', sans-serif;
-            background-color: #0c0a09; /* Stone 950 */
-            color: #d1d5db; /* Gray 300 */
+            background-color: #0c0a09;
+            color: #e5e7eb;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
         }
+
         .container {
             max-width: 1200px;
             margin-left: auto;
             margin-right: auto;
+            padding-left: 1rem;
+            padding-right: 1rem;
         }
-        /* Custom styles for gradients and effects */
-        .card-bg {
-            background-image: linear-gradient(135deg, #27272a, #18181b);
+
+        header {
+            padding-top: 1.5rem;
+            padding-bottom: 1.5rem;
+            padding-left: 1rem;
+            padding-right: 1rem;
+            position: sticky;
+            top: 0;
+            background-color: rgba(12, 10, 9, 0.8);
+            backdrop-filter: blur(5px);
+            z-index: 50;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: #9ca3af;
+            text-decoration: none;
+            transition-property: color;
+            transition-duration: 300ms;
+        }
+
+        .nav-link:hover {
+            color: #e5e7eb;
+        }
+
+        .md-hidden {
+            display: flex;
+        }
+        @media (min-width: 768px) {
+            .md-hidden {
+                display: none;
+            }
+        }
+
+        .md-flex {
+            display: none;
+        }
+        @media (min-width: 768px) {
+            .md-flex {
+                display: flex;
+                gap: 1rem;
+            }
+        }
+
+        main {
+            padding-top: 3rem;
+            padding-bottom: 3rem;
+        }
+
+        section {
+            padding-top: 5rem;
+            padding-bottom: 5rem;
+        }
+
+        .hero-section {
+            text-align: center;
+            padding-top: 5rem;
+            padding-bottom: 8rem;
+        }
+
+        .hero-title {
+            font-size: 2.25rem;
+            font-weight: 800;
+            color: #f3f4f6;
+            margin-bottom: 1rem;
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        .hero-text {
+            font-size: 1.125rem;
+            color: #9ca3af;
+            max-width: 42rem;
+            margin-left: auto;
+            margin-right: auto;
+            margin-bottom: 2rem;
+            animation: fadeIn 1s ease-in-out 200ms forwards;
+            opacity: 0;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: #f3f4f6;
+            color: #0c0a09;
+            font-weight: bold;
+            padding: 0.75rem 2rem;
+            border-radius: 9999px;
+            text-decoration: none;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            transition-property: transform, box-shadow;
+            transition-duration: 300ms;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        .about-section {
+            display: grid;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        @media (min-width: 768px) {
+            .about-section {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        .about-text-container {
+            text-align: center;
+            animation: fadeIn 1s ease-in-out 500ms forwards;
+            opacity: 0;
+        }
+
+        .about-image-container {
+            display: flex;
+            justify-content: center;
+            animation: fadeIn 1s ease-in-out 700ms forwards;
+            opacity: 0;
+        }
+        @media (min-width: 768px) {
+            .about-image-container {
+                justify-content: flex-end;
+            }
+        }
+
+        .profile-img {
+            border-radius: 9999px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            width: 16rem;
+            height: 16rem;
+            border: 4px solid #4b5563;
+        }
+        @media (min-width: 768px) {
+            .profile-img {
+                width: 20rem;
+                height: 20rem;
+            }
+        }
+
+        .projects-grid {
+            display: grid;
+            gap: 2rem;
+        }
+
+        @media (min-width: 768px) {
+            .projects-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+        @media (min-width: 1024px) {
+            .projects-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+        }
+
+        .project-card {
+            background-image: linear-gradient(135deg, #1f2937, #111827);
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            transition-property: transform, box-shadow;
+            transition-duration: 300ms;
+        }
+
+        .project-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+
+        .project-img {
+            width: 100%;
+            height: 12rem;
+            object-fit: cover;
+            border-radius: 0.25rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-form {
+            max-width: 36rem;
+            margin-left: auto;
+            margin-right: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .form-input, .form-textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            background-color: #1f2937;
+            color: #f3f4f6;
+            border: 1px solid #374151;
+            outline: none;
+            transition-property: box-shadow, border-color;
+            transition-duration: 300ms;
+        }
+
+        .form-input:focus, .form-textarea:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 2px #3b82f6;
+        }
+
+        footer {
+            padding: 2rem;
+            text-align: center;
+            font-size: 0.875rem;
+            color: #6b7280;
+        }
+
+        /* Keyframes for animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
     </style>
 </head>
 <body class="antialiased">
 
     <!-- Header & Navigation -->
-    <header class="py-6 px-4 sm:px-6 lg:px-8 sticky top-0 bg-stone-950/80 backdrop-blur-sm z-50">
-        <nav class="container flex justify-between items-center">
-            <a href="#" class="text-2xl font-bold text-gray-100">MyName</a>
-            <div class="space-x-4 hidden md:flex">
-                <a href="#about" class="text-gray-400 hover:text-gray-100 transition-colors duration-300">About</a>
-                <a href="#projects" class="text-gray-400 hover:text-gray-100 transition-colors duration-300">Projects</a>
-                <a href="#contact" class="text-gray-400 hover:text-gray-100 transition-colors duration-300">Contact</a>
+    <header>
+        <nav class="container">
+            <a href="#" style="font-size: 1.5rem; font-weight: bold; color: #f3f4f6; text-decoration: none;">MyName</a>
+            <div class="md-flex">
+                <a href="#about" class="nav-link">About</a>
+                <a href="#projects" class="nav-link">Projects</a>
+                <a href="#contact" class="nav-link">Contact</a>
             </div>
             <!-- Mobile Menu Button -->
-            <button id="mobile-menu-btn" class="md:hidden text-gray-400 hover:text-gray-100 focus:outline-none">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            <button id="mobile-menu-btn" class="md-hidden" style="color: #9ca3af; outline: none;">
+                <svg style="width: 1.5rem; height: 1.5rem;" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
             </button>
         </nav>
         <!-- Mobile Menu -->
-        <div id="mobile-menu" class="md:hidden mt-4 hidden">
-            <div class="flex flex-col space-y-2 text-center">
-                <a href="#about" class="text-gray-400 hover:text-gray-100 transition-colors duration-300 p-2">About</a>
-                <a href="#projects" class="text-gray-400 hover:text-gray-100 transition-colors duration-300 p-2">Projects</a>
-                <a href="#contact" class="text-gray-400 hover:text-gray-100 transition-colors duration-300 p-2">Contact</a>
+        <div id="mobile-menu" class="md-hidden" style="margin-top: 1rem; display: none; text-align: center;">
+            <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                <a href="#about" class="nav-link" style="padding: 0.5rem;">About</a>
+                <a href="#projects" class="nav-link" style="padding: 0.5rem;">Projects</a>
+                <a href="#contact" class="nav-link" style="padding: 0.5rem;">Contact</a>
             </div>
         </div>
     </header>
 
-    <main class="py-12 px-4 sm:px-6 lg:px-8">
+    <main>
 
         <!-- Hero Section -->
-        <section class="container text-center py-20 md:py-32">
-            <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold text-gray-50 mb-4">
-                Creative Problem Solver
+        <section class="hero-section container">
+            <h1 class="hero-title">
+                Designing with Purpose, Building with Passion.
             </h1>
-            <p class="text-lg sm:text-xl text-gray-400 max-w-2xl mx-auto mb-8">
-                I design and build beautiful, functional, and user-friendly digital experiences.
+            <p class="hero-text">
+                I transform innovative ideas into stunning digital solutions that are both functional and beautiful.
             </p>
-            <a href="#contact" class="inline-block bg-gray-50 text-stone-950 font-bold py-3 px-8 rounded-full shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300">
+            <a href="#contact" class="btn">
                 Get In Touch
             </a>
         </section>
 
         <!-- About Section -->
-        <section id="about" class="container py-20">
-            <div class="grid md:grid-cols-2 gap-12 items-center">
-                <div class="text-center md:text-left">
-                    <h2 class="text-3xl sm:text-4xl font-bold text-gray-50 mb-4">
+        <section id="about" class="container">
+            <div class="about-section">
+                <div class="about-text-container">
+                    <h2 style="font-size: 1.875rem; font-weight: bold; color: #f3f4f6; margin-bottom: 1rem;">
                         A Little About Me
                     </h2>
-                    <p class="text-gray-400 leading-relaxed mb-4">
-                        I am a passionate web developer with a knack for turning complex ideas into elegant solutions. My work is focused on creating clean, efficient, and accessible websites that provide a great user experience. I am always learning new technologies and exploring new ways to push the boundaries of what's possible on the web.
+                    <p style="color: #9ca3af; line-height: 1.6; margin-bottom: 1rem;">
+                        I am a passionate web developer with a knack for turning complex ideas into elegant solutions. My work is focused on creating clean, efficient, and accessible websites that provide a great user experience.
                     </p>
                 </div>
-                <div class="flex justify-center md:justify-end">
-                    <img src="https://placehold.co/400x400/1e293b/d1d5db?text=Profile" alt="Profile picture placeholder" class="rounded-full shadow-lg w-64 h-64 md:w-80 md:h-80">
+                <div class="about-image-container">
+                    <img src="https://placehold.co/400x400/374151/e5e7eb?text=Profile" alt="Profile picture placeholder" class="profile-img">
                 </div>
             </div>
         </section>
 
         <!-- Projects Section -->
-        <section id="projects" class="container py-20">
-            <h2 class="text-3xl sm:text-4xl font-bold text-gray-50 mb-12 text-center">
+        <section id="projects" class="container">
+            <h2 style="font-size: 1.875rem; font-weight: bold; color: #f3f4f6; margin-bottom: 3rem; text-align: center;">
                 My Projects
             </h2>
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div class="projects-grid">
                 <!-- Project Card 1 -->
-                <div class="bg-zinc-800 p-6 rounded-lg shadow-xl card-bg">
-                    <img src="https://placehold.co/600x400/27272a/d1d5db?text=Project+1" alt="Project 1 thumbnail" class="w-full h-48 object-cover rounded mb-4">
-                    <h3 class="text-xl font-semibold text-gray-50 mb-2">Project 1</h3>
-                    <p class="text-sm text-gray-400">A web application built to streamline team collaboration and project management.</p>
+                <div class="project-card">
+                    <img src="https://placehold.co/600x400/6b7280/f3f4f6?text=Web+App" alt="Web application thumbnail" class="project-img">
+                    <h3 style="font-size: 1.25rem; font-weight: 600; color: #f3f4f6; margin-bottom: 0.5rem;">Web Application</h3>
+                    <p style="font-size: 0.875rem; color: #9ca3af;">A full-stack web application designed to streamline team collaboration and project management.</p>
                 </div>
                 <!-- Project Card 2 -->
-                <div class="bg-zinc-800 p-6 rounded-lg shadow-xl card-bg">
-                    <img src="https://placehold.co/600x400/27272a/d1d5db?text=Project+2" alt="Project 2 thumbnail" class="w-full h-48 object-cover rounded mb-4">
-                    <h3 class="text-xl font-semibold text-gray-50 mb-2">Project 2</h3>
-                    <p class="text-sm text-gray-400">An e-commerce platform with a focus on a seamless and intuitive user experience.</p>
+                <div class="project-card">
+                    <img src="https://placehold.co/600x400/6b7280/f3f4f6?text=E-commerce" alt="E-commerce website thumbnail" class="project-img">
+                    <h3 style="font-size: 1.25rem; font-weight: 600; color: #f3f4f6; margin-bottom: 0.5rem;">E-commerce Platform</h3>
+                    <p style="font-size: 0.875rem; color: #9ca3af;">An e-commerce platform with a focus on a seamless and intuitive user experience.</p>
                 </div>
                 <!-- Project Card 3 -->
-                <div class="bg-zinc-800 p-6 rounded-lg shadow-xl card-bg">
-                    <img src="https://placehold.co/600x400/27272a/d1d5db?text=Project+3" alt="Project 3 thumbnail" class="w-full h-48 object-cover rounded mb-4">
-                    <h3 class="text-xl font-semibold text-gray-50 mb-2">Project 3</h3>
-                    <p class="text-sm text-gray-400">A personal blog where I share my thoughts on technology, design, and life.</p>
+                <div class="project-card">
+                    <img src="https://placehold.co/600x400/6b7280/f3f4f6?text=Blog+Design" alt="Blog design thumbnail" class="project-img">
+                    <h3 style="font-size: 1.25rem; font-weight: 600; color: #f3f4f6; margin-bottom: 0.5rem;">Personal Blog</h3>
+                    <p style="font-size: 0.875rem; color: #9ca3af;">A personal blog where I share my thoughts on technology, design, and life.</p>
                 </div>
             </div>
         </section>
 
         <!-- Contact Section -->
-        <section id="contact" class="container py-20">
-            <h2 class="text-3xl sm:text-4xl font-bold text-gray-50 mb-12 text-center">
+        <section id="contact" class="container">
+            <h2 style="font-size: 1.875rem; font-weight: bold; color: #f3f4f6; margin-bottom: 3rem; text-align: center;">
                 Let's Work Together
             </h2>
-            <form class="max-w-xl mx-auto space-y-6">
+            <form class="contact-form">
                 <div>
-                    <label for="name" class="block text-gray-400 mb-2">Name</label>
-                    <input type="text" id="name" name="name" class="w-full p-3 rounded-lg bg-zinc-800 text-gray-50 border border-gray-700 focus:outline-none focus:ring-2 focus:ring-gray-50">
+                    <label for="name" style="display: block; color: #9ca3af; margin-bottom: 0.5rem;">Name</label>
+                    <input type="text" id="name" name="name" class="form-input">
                 </div>
                 <div>
-                    <label for="email" class="block text-gray-400 mb-2">Email</label>
-                    <input type="email" id="email" name="email" class="w-full p-3 rounded-lg bg-zinc-800 text-gray-50 border border-gray-700 focus:outline-none focus:ring-2 focus:ring-gray-50">
+                    <label for="email" style="display: block; color: #9ca3af; margin-bottom: 0.5rem;">Email</label>
+                    <input type="email" id="email" name="email" class="form-input">
                 </div>
                 <div>
-                    <label for="message" class="block text-gray-400 mb-2">Message</label>
-                    <textarea id="message" name="message" rows="5" class="w-full p-3 rounded-lg bg-zinc-800 text-gray-50 border border-gray-700 focus:outline-none focus:ring-2 focus:ring-gray-50"></textarea>
+                    <label for="message" style="display: block; color: #9ca3af; margin-bottom: 0.5rem;">Message</label>
+                    <textarea id="message" name="message" rows="5" class="form-textarea"></textarea>
                 </div>
-                <div class="text-center">
-                    <button type="submit" class="bg-gray-50 text-stone-950 font-bold py-3 px-8 rounded-full shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300">
+                <div style="text-align: center;">
+                    <button type="submit" class="btn">
                         Send Message
                     </button>
                 </div>
@@ -139,7 +367,7 @@
     </main>
 
     <!-- Footer -->
-    <footer class="py-8 text-center text-sm text-gray-500">
+    <footer>
         <p>&copy; 2024 MyName. All Rights Reserved.</p>
     </footer>
 
@@ -148,13 +376,16 @@
         const mobileMenu = document.getElementById('mobile-menu');
 
         mobileMenuBtn.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
+            if (mobileMenu.style.display === 'none' || mobileMenu.style.display === '') {
+                mobileMenu.style.display = 'block';
+            } else {
+                mobileMenu.style.display = 'none';
+            }
         });
 
-        // Hide mobile menu when a link is clicked
         mobileMenu.querySelectorAll('a').forEach(link => {
             link.addEventListener('click', () => {
-                mobileMenu.classList.add('hidden');
+                mobileMenu.style.display = 'none';
             });
         });
     </script>
